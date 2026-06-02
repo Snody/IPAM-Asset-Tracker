@@ -1,0 +1,62 @@
+[
+  {
+    "id": "net-nsm-fms",
+    "site": "Northstar Mine",
+    "tenant": "FMS",
+    "vrf": "nsm_fms_support",
+    "network": "10.50.10.0",
+    "subnet": "/24",
+    "gateway": "10.50.10.1",
+    "broadcast": "10.50.10.255",
+    "vlan": "1010",
+    "vlanName": "NSM-FMS-Management",
+    "function": "Fleet management",
+    "util": 42,
+    "apn": ""
+  },
+  {
+    "id": "net-nsm-lte",
+    "site": "Northstar Mine",
+    "tenant": "LTE",
+    "vrf": "nsm_lte_access",
+    "network": "10.50.20.0",
+    "subnet": "/24",
+    "gateway": "10.50.20.1",
+    "broadcast": "10.50.20.255",
+    "vlan": "1020",
+    "vlanName": "NSM-LTE-Access",
+    "function": "LTE access",
+    "util": 58,
+    "apn": "nsm.lte.demo"
+  },
+  {
+    "id": "net-mrd-fms",
+    "site": "Meridian Mine",
+    "tenant": "FMS",
+    "vrf": "mrd_fms_support",
+    "network": "10.60.10.0",
+    "subnet": "/24",
+    "gateway": "10.60.10.1",
+    "broadcast": "10.60.10.255",
+    "vlan": "2010",
+    "vlanName": "MRD-FMS-Management",
+    "function": "Fleet management",
+    "util": 34,
+    "apn": ""
+  },
+  {
+    "id": "net-mrd-lte",
+    "site": "Meridian Mine",
+    "tenant": "LTE",
+    "vrf": "mrd_lte_access",
+    "network": "10.60.20.0",
+    "subnet": "/24",
+    "gateway": "10.60.20.1",
+    "broadcast": "10.60.20.255",
+    "vlan": "2020",
+    "vlanName": "MRD-LTE-Access",
+    "function": "LTE access",
+    "util": 49,
+    "apn": "mrd.lte.demo"
+  }
+]

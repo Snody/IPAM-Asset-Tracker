@@ -1,0 +1,14 @@
+[
+  {
+    "id": "site-northstar-mine",
+    "name": "Northstar Mine",
+    "tla": "NSM",
+    "description": "Fictional designer review site."
+  },
+  {
+    "id": "site-meridian-mine",
+    "name": "Meridian Mine",
+    "tla": "MRD",
+    "description": "Fictional designer review site."
+  }
+]

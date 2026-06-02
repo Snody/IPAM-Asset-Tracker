@@ -1,0 +1,26 @@
+[
+  {
+    "id": "vrf-nsm-fms-support",
+    "name": "nsm_fms_support",
+    "site": "Northstar Mine",
+    "description": "Mock FMS support routing domain."
+  },
+  {
+    "id": "vrf-nsm-lte-access",
+    "name": "nsm_lte_access",
+    "site": "Northstar Mine",
+    "description": "Mock LTE access routing domain."
+  },
+  {
+    "id": "vrf-mrd-fms-support",
+    "name": "mrd_fms_support",
+    "site": "Meridian Mine",
+    "description": "Mock FMS support routing domain."
+  },
+  {
+    "id": "vrf-mrd-lte-access",
+    "name": "mrd_lte_access",
+    "site": "Meridian Mine",
+    "description": "Mock LTE access routing domain."
+  }
+]

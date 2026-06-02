@@ -1,0 +1,71 @@
+[
+  {
+    "id": "device-template-workgroup-bridge",
+    "name": "Workgroup Bridge",
+    "tla": "WGB",
+    "naming": "{{siteTla}}-{{asset}}-WGB-{{ipLastOctet}}",
+    "description": "Mock wireless bridge template.",
+    "requiresImsi": false,
+    "siteDeployments": null,
+    "interfaces": [
+      {
+        "name": "Management",
+        "vlan": "",
+        "description": "Management interface"
+      }
+    ]
+  },
+  {
+    "id": "device-template-layer-2-switch",
+    "name": "Layer 2 Switch",
+    "tla": "SWI",
+    "naming": "{{siteTla}}-{{asset}}-SWI-{{ipLastOctet}}",
+    "description": "Mock switching template.",
+    "requiresImsi": false,
+    "siteDeployments": null,
+    "interfaces": [
+      {
+        "name": "Management",
+        "vlan": "",
+        "description": "Switch management interface"
+      }
+    ]
+  },
+  {
+    "id": "device-template-avi-radio",
+    "name": "AVI Radio",
+    "tla": "AVI",
+    "naming": "{{siteTla}}-{{asset}}-AVI-{{ipLastOctet}}",
+    "description": "Mock LTE/WiFi radio template.",
+    "requiresImsi": true,
+    "siteDeployments": null,
+    "interfaces": [
+      {
+        "name": "br-fm2300",
+        "vlan": "",
+        "description": "Bridge interface"
+      },
+      {
+        "name": "mob1p1_1",
+        "vlan": "",
+        "description": "LTE interface"
+      }
+    ]
+  },
+  {
+    "id": "device-template-telemetry",
+    "name": "Telemetry Unit",
+    "tla": "TEL",
+    "naming": "{{siteTla}}-{{asset}}-TEL-{{ipLastOctet}}",
+    "description": "Mock telemetry endpoint.",
+    "requiresImsi": false,
+    "siteDeployments": null,
+    "interfaces": [
+      {
+        "name": "Telemetry",
+        "vlan": "",
+        "description": "Telemetry interface"
+      }
+    ]
+  }
+]

@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAPTOR-Dev-Pilot</title>
+  <link rel="icon" href="assets/Fortescue_favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <section class="mock-auth-shell" id="mock-auth-shell" aria-labelledby="mock-auth-title" hidden>
+    <div class="mock-auth-card">
+      <span class="mock-auth-version" data-app-version aria-label="RAPTOR version"></span>
+      <div class="mock-auth-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <div class="brand-title">RAPTOR</div>
+          <div class="brand-subtitle">2.0</div>
+        </div>
+      </div>
+      <div class="mock-auth-copy">
+        <p class="mock-auth-kicker">Temporary SSO/RBAC pilot placeholder</p>
+        <h1 id="mock-auth-title">Choose access context</h1>
+        <p>This frontend-only pilot simulates Microsoft Entra App Role context for display-control testing. No username or password is required.</p>
+      </div>
+      <form class="mock-auth-form" id="mock-auth-form">
+        <div class="field">
+          <label for="mock-auth-site">Site</label>
+          <select id="mock-auth-site"></select>
+        </div>
+        <div class="field">
+          <label for="mock-auth-role">RBAC level</label>
+          <select id="mock-auth-role"></select>
+        </div>
+        <p class="mock-auth-note" id="mock-auth-note">Future Entra SSO will map App Role claims into this same RAPTOR access state.</p>
+        <div class="mock-auth-actions">
+          <button class="btn primary" type="submit">Continue to RAPTOR</button>
+          <button class="btn" id="mock-auth-super-admin" type="button">Enter as Super Admin</button>
+        </div>
+        <div class="mock-auth-admin-panel" id="mock-auth-admin-panel" hidden>
+          <div class="field">
+            <label for="mock-auth-admin-password">Super Admin password</label>
+            <input id="mock-auth-admin-password" type="password" autocomplete="current-password" placeholder="Password">
+          </div>
+          <div class="form-error" id="mock-auth-admin-error" hidden></div>
+          <div class="mock-auth-actions">
+            <button class="btn" id="mock-auth-admin-cancel" type="button">Cancel</button>
+            <button class="btn primary" id="mock-auth-admin-confirm" type="button">Unlock Super Admin</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="session-ended-shell" id="session-ended-shell" aria-labelledby="session-ended-title" hidden>
+    <div class="session-ended-card">
+      <div class="mock-auth-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <div class="brand-title">RAPTOR</div>
+          <div class="brand-subtitle">2.0</div>
+        </div>
+      </div>
+      <div class="mock-auth-copy">
+        <h1 id="session-ended-title">RAPTOR session terminated.</h1>
+        <p>Reopen the RAPTOR URL to start again.</p>
+      </div>
+    </div>
+    <button class="btn primary session-ended-please" id="session-ended-please" type="button">PLEASE!</button>
+  </section>
+
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar" aria-label="RAPTOR navigation">
+      <button class="sidebar-collapse" id="sidebar-collapse" type="button" title="Collapse navigation" aria-label="Collapse navigation">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
+      </button>
+      <button class="brand" type="button" id="home-link" aria-label="Open RAPTOR home">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">RAPTOR</div>
+          <div class="brand-subtitle">2.0</div>
+        </div>
+      </button>
+
+      <nav class="nav-group">
+        <button class="nav-button" data-view-target="ipam">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path><path d="M8 5v14M16 5v14"></path></svg>
+          <span>IPAM</span>
+        </button>
+        <button class="nav-button" data-view-target="assets">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 9h8M8 13h5"></path></svg>
+          <span>Asset</span>
+        </button>
+        <button class="nav-button" data-view-target="devices">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12v10H6z"></path><path d="M9 20h6M12 17v3"></path></svg>
+          <span>Device</span>
+        </button>
+        <button class="nav-button" data-view-target="change-log" data-min-role-nav="Technology Technician">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7z"></path><path d="M9 8h6M9 12h6M9 16h4"></path></svg>
+          <span>Change Log</span>
+        </button>
+        <button class="nav-button" data-view-target="manage" data-min-role-nav="Technology Specialist">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1.1l2-1.5-2-3.4-2.4 1a7 7 0 0 0-1.9-1.1L14.3 3h-4.6l-.4 2.9A7 7 0 0 0 7.4 7L5 6 3 9.4l2 1.5A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.1l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 1.9 1.1l.4 2.9h4.6l.4-2.9a7 7 0 0 0 1.9-1.1l2.4 1 2-3.4-2-1.5c.1-.4.1-.7.1-1.1Z"></path></svg>
+          <span>Manage</span>
+        </button>
+      </nav>
+
+      <fieldset class="testing-panel" aria-label="Testing only controls">
+        <legend>TESTING ONLY</legend>
+        <button class="btn" id="switch-user-level" type="button">Switch User Level</button>
+        <span class="sidebar-auth-status" id="auth-status" aria-live="polite"></span>
+        <button class="btn" id="load-data" type="button">Reset DEV Environment</button>
+        <button class="btn" id="import-data" type="button">Import Local Data</button>
+        <button class="btn" id="save-data" type="button">Export Local Data</button>
+        <span class="sidebar-data-status" id="data-status" aria-live="polite"></span>
+        <input id="import-data-file" type="file" accept="application/json,.json" hidden>
+      </fieldset>
+
+      <div class="sidebar-help-wrap">
+        <button class="nav-button help-me-button" id="help-me-button" type="button" aria-expanded="false" aria-controls="help-menu">
+          <span class="help-question-mark" aria-hidden="true">?</span>
+          <span>Help Me!</span>
+        </button>
+      </div>
+
+      <div class="sidebar-brand-row">
+        <div class="sidebar-brand-stack">
+          <div class="fortescue-brand" aria-label="Fortescue">
+            <span class="fortescue-mark" aria-hidden="true"></span>
+            <span>Fortescue</span>
+          </div>
+          <span class="app-version" id="app-version" data-app-version aria-label="RAPTOR version"></span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb"></span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="title-stack">
+          <h1 id="page-title">Home</h1>
+        </div>
+      </header>
+      <div class="global-site-filter" aria-label="Global site filter">
+        <div class="field">
+          <label for="global-site">Site</label>
+          <select id="global-site">
+            <option value="">All Sites</option>
+            <option>Northstar Mine</option>
+            <option>Meridian Mine</option>
+          </select>
+        </div>
+      </div>
+      <div class="global-scope-indicator" id="global-scope-indicator" hidden>
+        <span class="scope-pill" id="scope-indicator">Scope: Northstar Mine</span>
+      </div>
+
+      <section class="view active" id="view-home">
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">IPAM Violations</div>
+            <div class="metric-value" id="home-ipam-violations-value">0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">&lt;24Hr Changes</div>
+            <div class="metric-value" id="home-changes-24h-value">0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">&lt;7 Day Changes</div>
+            <div class="metric-value" id="home-changes-7d-value">0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Utilisation &gt;80%</div>
+            <div class="metric-value" id="home-high-utilisation-value">0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Assets</div>
+            <div class="metric-value" id="home-assets-value">0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Devices</div>
+            <div class="metric-value" id="home-devices-value">0</div>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <section class="panel" id="home-violations-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Violations</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="mini-table">
+                <thead><tr><th>Site</th><th>Type</th><th>Name</th><th>Issue</th></tr></thead>
+                <tbody id="home-ip-violations-body">
+                  <tr><td colspan="4">No violations.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Change Log Preview</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="mini-table">
+                <thead><tr><th>Site</th><th>Date/Time</th><th>Page</th><th>Description</th><th>User</th></tr></thead>
+                <tbody id="home-change-log-body">
+                  <tr><td colspan="5">No changes recorded yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Top Utilised Networks</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="mini-table">
+                <thead><tr><th>VLAN #</th><th>VLAN Name</th><th>CIDR Address</th><th>Utilisation</th></tr></thead>
+                <tbody id="home-utilised-networks-body">
+                  <tr><td colspan="4">No networks added yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-ipam">
+        <section class="panel">
+            <div class="panel-header page-panel-header">
+              <div class="panel-heading">
+                <h2 class="panel-title" id="network-inventory-title">Networks</h2>
+              </div>
+              <div class="panel-action-row"></div>
+            </div>
+            <div class="table-wrap">
+              <table id="ipam-table">
+                <thead>
+                  <tr>
+                    <th><input class="header-filter-input" id="ipam-vlan" data-filter="vlan" placeholder="VLAN #"></th>
+                    <th><input class="header-filter-input" id="ipam-network" data-filter="network" placeholder="Network / IP"></th>
+                    <th><input class="header-filter-input" id="ipam-subnet" data-filter="subnet" placeholder="Subnet / mask"></th>
+                    <th><input class="header-filter-input" id="ipam-vlan-name" data-filter="vlanName" placeholder="VLAN name"></th>
+                    <th>
+                      <div class="multi-filter header-multi-filter" id="ipam-tenancy-filter" data-tenancy-filter="ipam">
+                        <button class="multi-filter-toggle" id="ipam-tenancy-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="ipam-tenancy-options">All tenants</button>
+                        <div class="multi-filter-menu" id="ipam-tenancy-options" role="listbox" aria-label="IPAM tenancy filter" hidden></div>
+                      </div>
+                    </th>
+                    <th>
+                      <div class="header-filter-stack">
+                        <div class="filter-combo header-filter-combo" data-filter-combo>
+                          <input id="ipam-asset" data-filter="asset" data-filter-combo-value type="hidden">
+                          <input class="header-filter-input" id="ipam-asset-search" data-filter-combo-input data-filter-combo-free-text="true" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ipam-asset-options" placeholder="All assets">
+                          <div class="combo-options" id="ipam-asset-options" role="listbox" data-filter-combo-options hidden>
+                            <div class="combo-option-empty" data-filter-combo-empty hidden>No matching assets</div>
+                          </div>
+                        </div>
+                        <div class="filter-combo header-filter-combo" data-filter-combo>
+                          <input id="ipam-device" data-filter="device" data-filter-combo-value type="hidden">
+                          <input class="header-filter-input" id="ipam-device-search" data-filter-combo-input data-filter-combo-free-text="true" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ipam-device-options" placeholder="All devices">
+                          <div class="combo-options" id="ipam-device-options" role="listbox" data-filter-combo-options hidden>
+                            <div class="combo-option-empty" data-filter-combo-empty hidden>No matching devices</div>
+                          </div>
+                        </div>
+                      </div>
+                    </th>
+                    <th class="filter-action-cell details-cell">
+                      <div class="header-filter-stack">
+                        <button class="btn table-filter-clear" id="clear-ipam-filters" type="button">Clear</button>
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                  <tbody id="network-table-body"></tbody>              
+                </table>
+            </div>
+          </section>
+
+          <aside class="panel inspector network-detail" aria-label="Subnet allocation">
+            <div class="inspector-heading">
+              <div>
+                <h2 id="allocation-title">Selected subnet: 10.50.10.0/23</h2>
+              </div>
+            </div>
+            <div id="allocation-empty" class="empty-state" hidden>Select a subnet in the Network inventory to view address allocation.</div>
+            <div id="allocation-content">
+              <div class="visualizer-toolbar">
+                <div>
+                  <div class="visualizer-title" id="visualizer-range">10.50.10.0 - 10.50.10.255</div>
+                </div>
+                <div class="visualizer-pages">
+                  <button class="btn" id="allocation-prev-page" type="button">Prev /24</button>
+                  <span id="allocation-page-label">Page 1 of 2</span>
+                  <button class="btn" id="allocation-next-page" type="button">Next /24</button>
+                </div>
+              </div>
+              <div class="legend">
+                <span class="legend-item"><span class="legend-dot" style="background:#bbf7d0"></span>Available</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#fed7aa"></span>Used</span>
+                <span class="legend-item"><span class="legend-dot" style="background:#e5e7eb"></span>Network / Gateway / Broadcast</span>
+              </div>
+              <div class="ip-grid" id="ip-visualizer-grid" aria-label="IP range visualiser"></div>
+              <div class="bulk-actions allocation-bulk-actions floating-bulk-actions" id="allocation-bulk-actions" hidden>
+                <strong id="allocation-bulk-count">0 selected</strong>
+                <button class="btn" id="allocation-bulk-edit" type="button">Assign / Edit Selected</button>
+                <button class="btn danger" id="allocation-bulk-unassign" type="button">Unassign Selected</button>
+                <button class="btn" id="allocation-clear-selected" type="button">Clear Selected</button>
+              </div>
+              <div class="allocation-table-scroll">
+                <table class="mini-table">
+                  <thead>
+                    <tr>
+                      <th class="select-col allocation-select-col" hidden><input type="checkbox" id="allocation-select-all" title="Select all visible assignable IPs"></th>
+                      <th>IP</th>
+                      <th>Status</th>
+                      <th>Asset</th>
+                      <th>Device</th>
+                    </tr>
+                  </thead>
+                  <tbody id="allocation-address-list"></tbody>
+                </table>
+              </div>
+              <div class="allocation-extra-tables" id="allocation-extra-tables"></div>
+            </div>
+            </aside>
+            <button class="btn return-top-button ipam-return-top" id="ipam-return-top" type="button" hidden title="Return to IPAM top" aria-label="Return to IPAM top">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 6-6 6 6"></path><path d="M12 6v12"></path></svg>
+              <span>Top</span>
+            </button>
+          </section>
+      </section>
+
+      <section class="view" id="view-assets">
+        <section class="panel">
+          <div class="panel-header page-panel-header">
+            <div class="panel-heading">
+              <h2 class="panel-title">Asset inventory</h2>
+            </div>
+            <div class="panel-action-row">
+              <div class="bulk-actions floating-bulk-actions" id="asset-bulk-actions" hidden>
+                <strong id="asset-bulk-count">0 selected</strong>
+                <button class="btn" id="asset-bulk-edit" type="button">Edit Selected</button>
+                <button class="btn danger" id="asset-bulk-delete" type="button">Delete Selected</button>
+                <button class="btn" id="asset-clear-selected" type="button">Clear Selected</button>
+              </div>
+              <button class="btn primary" data-modal="asset" data-min-role-action="Technology Technician" data-hide-when-selected>+ Asset</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="asset-inventory-table">
+              <thead>
+                <tr>
+                  <th class="select-col"><input type="checkbox" id="asset-select-all" title="Select all visible assets"></th>
+                  <th><input class="header-filter-input" id="asset-name" placeholder="Asset Name or IP"></th>
+                  <th>
+                    <select class="header-filter-select" id="asset-type">
+                      <option>All types</option>
+                      <option>RBS</option>
+                      <option>Building</option>
+                      <option>Pit office</option>
+                    </select>
+                  </th>
+                  <th>
+                    <div class="multi-filter header-multi-filter" id="asset-tenancy-filter">
+                      <button class="multi-filter-toggle" id="asset-tenancy-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="asset-tenancy-options">All tenancies</button>
+                      <div class="multi-filter-menu" id="asset-tenancy-options" role="listbox" aria-label="Tenancy filter" hidden></div>
+                    </div>
+                  </th>
+                  <th><button class="header-sort-button asset-device-sort-button" id="asset-device-sort" type="button" data-sort-direction="" title="Sort by device count"><span>Devices</span><span class="asset-device-sort-arrow" aria-hidden="true"></span></button></th>
+                  <th><select class="header-filter-select" id="asset-status"><option value="">All</option></select></th>
+                  <th class="filter-action-cell"><button class="btn table-filter-clear" id="clear-asset-filters" type="button">Clear</button></th>
+                </tr>
+              </thead>
+              <tbody id="asset-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <button class="btn return-top-button" id="asset-return-top" type="button" hidden title="Return to Asset top" aria-label="Return to Asset top">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 6-6 6 6"></path><path d="M12 6v12"></path></svg>
+          <span>Top</span>
+        </button>
+
+      </section>
+
+      <section class="view" id="view-devices">
+        <section class="panel">
+          <div class="panel-header page-panel-header">
+            <div class="panel-heading">
+              <h2 class="panel-title">Device inventory</h2>
+            </div>
+            <div class="panel-action-row">
+              <div class="bulk-actions floating-bulk-actions" id="device-bulk-actions" hidden>
+                <strong id="device-bulk-count">0 selected</strong>
+                <button class="btn" id="device-bulk-edit" type="button">Edit Selected</button>
+                <button class="btn danger" id="device-bulk-delete" type="button">Delete Selected</button>
+                <button class="btn" id="device-clear-selected" type="button">Clear Selected</button>
+              </div>
+              <button class="btn primary" data-modal="device" data-min-role-action="Technology Technician" data-hide-when-selected>+ Device</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="device-inventory-table">
+              <thead>
+                <tr>
+                  <th class="select-col"><input type="checkbox" id="device-select-all" title="Select all visible devices"></th>
+                  <th><input class="header-filter-input" id="device-name" placeholder="Device"></th>
+                  <th><input class="header-filter-input" id="device-ip" placeholder="IP"></th>
+                  <th>
+                    <select class="header-filter-select" id="device-type">
+                      <option value="">Device Type</option>
+                    </select>
+                  </th>
+                  <th>
+                    <div class="filter-combo header-filter-combo" data-filter-combo>
+                      <input id="device-model" data-filter-combo-value type="hidden">
+                      <input class="header-filter-input" id="device-model-search" data-filter-combo-input data-filter-combo-free-text="true" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="device-model-options" placeholder="Device Model">
+                      <div class="combo-options" id="device-model-options" role="listbox" data-filter-combo-options hidden>
+                        <div class="combo-option-empty" data-filter-combo-empty hidden>No matching models</div>
+                      </div>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="filter-combo header-filter-combo" data-filter-combo>
+                      <input id="device-asset" data-filter-combo-value type="hidden">
+                      <input class="header-filter-input" id="device-asset-search" data-filter-combo-input data-filter-combo-free-text="true" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="device-asset-options" placeholder="Asset">
+                      <div class="combo-options" id="device-asset-options" role="listbox" data-filter-combo-options hidden>
+                        <div class="combo-option-empty" data-filter-combo-empty hidden>No matching assets</div>
+                      </div>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="multi-filter header-multi-filter" id="device-tenancy-filter" data-tenancy-filter="device">
+                      <button class="multi-filter-toggle" id="device-tenancy-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="device-tenancy-options">All tenancies</button>
+                      <div class="multi-filter-menu" id="device-tenancy-options" role="listbox" aria-label="Device tenancy filter" hidden></div>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="filter-combo header-filter-combo" data-filter-combo>
+                      <input id="device-imsi" data-filter-combo-value type="hidden">
+                      <input class="header-filter-input" id="device-imsi-search" data-filter-combo-input data-filter-combo-free-text="true" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="device-imsi-options" placeholder="IMSI">
+                      <div class="combo-options" id="device-imsi-options" role="listbox" data-filter-combo-options hidden>
+                        <div class="combo-option-empty" data-filter-combo-empty hidden>No matching IMSIs</div>
+                      </div>
+                    </div>
+                  </th>
+                  <th>
+                    <select class="header-filter-select" id="device-status">
+                      <option value="">All</option>
+                    </select>
+                  </th>
+                  <th class="filter-action-cell"><button class="btn table-filter-clear" id="clear-device-filters" type="button">Clear</button></th>
+                </tr>
+              </thead>
+              <tbody id="device-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <button class="btn return-top-button" id="device-return-top" type="button" hidden title="Return to Device top" aria-label="Return to Device top">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 6-6 6 6"></path><path d="M12 6v12"></path></svg>
+          <span>Top</span>
+        </button>
+      </section>
+
+      <section class="view" id="view-manage">
+        <section class="panel">
+          <div class="panel-header page-panel-header">
+            <div class="panel-heading">
+              <h2 class="panel-title">RAPTOR Platform Management</h2>
+            </div>
+            <div class="panel-action-row">
+              <div class="segmented" role="tablist" aria-label="Management sections">
+                <button class="segment active" data-manage-tab="sites">Sites</button>
+                <button class="segment" data-manage-tab="tenants">Tenants</button>
+                <button class="segment" data-manage-tab="vrfs">VRF</button>
+                <button class="segment" data-manage-tab="networks">Networks</button>
+                <button class="segment" data-manage-tab="assets">Asset</button>
+                <button class="segment" data-manage-tab="devices">Devices</button>
+                <button class="segment" data-manage-tab="firmware">Firmware</button>
+                <button class="segment" data-manage-tab="roles">RBAC</button>
+              </div>
+            </div>
+          </div>
+          <div class="manage-action-box" aria-label="Manage create actions">
+            <h3 class="manage-section-title" id="manage-section-title">Sites</h3>
+            <div class="manage-admin-actions" id="manage-admin-actions" aria-label="Managed admin actions" hidden>
+              <button class="btn" id="download-ipam-template" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M5 21h14"></path></svg>
+                IPAM Template
+              </button>
+              <button class="btn" data-modal="import-ipam">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"></path><path d="m8 13 4-4 4 4"></path><path d="M5 3h14"></path></svg>
+                Import IPAM
+              </button>
+              <button class="btn" id="export-ipam-csv" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M4 21h16"></path></svg>
+                Export IPAM
+              </button>
+            </div>
+            <div class="action-buttons">
+              <button class="btn primary" data-action-for="sites" data-min-role="Technology Super Admin" data-modal="create-site" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Site
+              </button>
+              <button class="btn primary" data-action-for="tenants" data-min-role="Technology Specialist" data-modal="create-tenant">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Tenant
+              </button>
+              <div class="bulk-actions" id="vrf-bulk-actions" hidden>
+                <strong id="vrf-bulk-count">0 selected</strong>
+                <button class="btn" id="vrf-bulk-edit" type="button">Edit Selected</button>
+                <button class="btn danger" id="vrf-bulk-delete" type="button">Delete Selected</button>
+                <button class="btn" id="vrf-clear-selected" type="button">Clear Selected</button>
+              </div>
+              <button class="btn primary" data-action-for="vrfs" data-min-role="Technology Specialist" data-modal="create-vrf" data-hide-when-selected hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                VRF
+              </button>
+              <button class="btn" data-action-for="tenant-types" data-modal="create-tenant-type" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                New Tenant Type
+              </button>
+              <div class="bulk-actions" id="network-bulk-actions" hidden>
+                <strong id="network-bulk-count">0 selected</strong>
+                <button class="btn" id="network-bulk-edit" type="button">Edit Selected</button>
+                <button class="btn danger" id="network-bulk-delete" type="button">Delete Selected</button>
+                <button class="btn" id="network-clear-selected" type="button">Clear Selected</button>
+              </div>
+              <button class="btn primary" data-action-for="networks" data-min-role="Technology Specialist" data-modal="create-network" data-hide-when-selected hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Network
+              </button>
+              <button class="btn primary" data-action-for="assets" data-min-role="Technology Super Admin" data-modal="create-asset-template" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Asset Template
+              </button>
+              <button class="btn" data-action-for="functions" data-modal="create-function" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                New Function
+              </button>
+              <button class="btn primary" data-action-for="devices" data-min-role="Technology Super Admin" data-modal="create-equipment" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Device Template
+              </button>
+              <button class="btn" data-action-for="equipment-types" data-modal="create-equipment-type" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                New Type
+              </button>
+              <button class="btn primary" data-action-for="firmware" data-min-role="Technology Super Admin" data-modal="create-firmware" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                Firmware Target
+              </button>
+              <button class="btn primary" data-action-for="roles" data-min-role="Technology Super Admin" data-modal="create-role-map" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                RBAC
+              </button>
+              <button class="btn" data-action-for="sso" data-min-role="Technology Super Admin" data-modal="configure-sso" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                SSO Mapping
+              </button>
+            </div>
+          </div>
+          <div class="manage-detail">
+            <div id="manage-sites" class="manage-tab">
+              <div class="table-wrap">
+                <table class="mini-table">
+                  <thead><tr>
+                    <th><input class="header-filter-input" data-table-filter="manage-sites" data-col="0" placeholder="Site"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-sites" data-col="1" placeholder="TLA"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-sites" data-col="2" placeholder="Description"></th>
+                    <th class="filter-action-cell"><button class="btn table-filter-clear" type="button" data-clear-table-filters="manage-sites">Clear</button></th>
+                  </tr></thead>
+                  <tbody id="manage-sites-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="manage-tenants" class="manage-tab" hidden>
+              <div class="table-wrap">
+                <table class="mini-table">
+                  <thead><tr>
+                    <th><input class="header-filter-input" data-table-filter="manage-tenants" data-col="0" placeholder="Tenant Name"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-tenants" data-col="1" placeholder="Tenant TLA"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-tenants" data-col="2" placeholder="Description"></th>
+                    <th class="filter-action-cell"><button class="btn table-filter-clear" type="button" data-clear-table-filters="manage-tenants">Clear</button></th>
+                  </tr></thead>
+                  <tbody id="manage-tenants-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="manage-vrfs" class="manage-tab" hidden>
+              <div class="table-wrap">
+                <table class="mini-table">
+                  <thead><tr>
+                    <th class="select-col"><input type="checkbox" id="vrf-select-all" title="Select all visible VRFs"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-vrfs" data-col="1" placeholder="VRF name"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-vrfs" data-col="2" placeholder="Description"></th>
+                    <th><button class="header-sort-button" id="manage-vrf-network-sort" type="button" data-sort-direction="desc">Networks ↓</button></th>
+                    <th class="filter-action-cell"><button class="btn table-filter-clear" type="button" data-clear-table-filters="manage-vrfs">Clear</button></th>
+                  </tr></thead>
+                  <tbody id="manage-vrfs-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="manage-networks" class="manage-tab" hidden>
+              <div class="table-wrap">
+                <table class="mini-table">
+                  <thead><tr>
+                    <th class="select-col"><input type="checkbox" id="network-select-all" title="Select all visible networks"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-networks" data-col="1" placeholder="VLAN #"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-networks" data-col="2" placeholder="Network"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-networks" data-col="3" placeholder="Subnet"></th>
+                    <th>
+                      <div class="multi-filter header-multi-filter" id="manage-network-tenancy-filter" data-tenancy-filter="manage-network">
+                        <button class="multi-filter-toggle" id="manage-network-tenancy-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="manage-network-tenancy-options">All tenants</button>
+                        <div class="multi-filter-menu" id="manage-network-tenancy-options" role="listbox" aria-label="Network tenant filter" hidden></div>
+                      </div>
+                    </th>
+                    <th><input class="header-filter-input" data-table-filter="manage-networks" data-col="5" list="manage-network-vrf-options" placeholder="VRF"><datalist id="manage-network-vrf-options"></datalist></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-networks" data-col="6" placeholder="VLAN name"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-networks" data-col="7" placeholder="APN"></th>
+                    <th><button class="header-sort-button" id="manage-network-util-sort" type="button" data-sort-direction="desc">Utilisation ↓</button></th>
+                    <th class="filter-action-cell"><button class="btn table-filter-clear" type="button" data-clear-table-filters="manage-networks">Clear</button></th>
+                  </tr></thead>
+                  <tbody id="manage-networks-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="manage-assets" class="manage-tab" hidden>
+              <div class="table-wrap">
+                <table class="mini-table">
+                  <thead><tr>
+                    <th><input class="header-filter-input" data-table-filter="manage-assets" data-col="0" placeholder="Asset Type"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-assets" data-col="1" placeholder="Role"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-assets" data-col="2" placeholder="Acronym"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-assets" data-col="3" placeholder="Usage Count"></th>
+                    <th><div class="template-site-header" id="manage-asset-template-site-header"></div></th>
+                  </tr></thead>
+                  <tbody id="manage-assets-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="manage-devices" class="manage-tab" hidden>
+              <div class="table-wrap">
+                <table class="mini-table">
+                  <thead><tr>
+                    <th><input class="header-filter-input" data-table-filter="manage-devices" data-col="0" placeholder="Device Type"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-devices" data-col="1" placeholder="Description"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-devices" data-col="2" placeholder="Acronym"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-devices" data-col="3" placeholder="Usage Count"></th>
+                    <th><div class="template-site-header" id="manage-device-template-site-header"></div></th>
+                  </tr></thead>
+                  <tbody id="manage-devices-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="manage-firmware" class="manage-tab" hidden>
+              <div class="table-wrap">
+                <table class="mini-table">
+                  <thead><tr>
+                    <th><input class="header-filter-input" data-table-filter="manage-firmware" data-col="0" placeholder="Model"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-firmware" data-col="1" placeholder="Desired version"></th>
+                    <th><input class="header-filter-input" data-table-filter="manage-firmware" data-col="2" placeholder="Model count"></th>
+                    <th class="filter-action-cell"><button class="btn table-filter-clear" type="button" data-clear-table-filters="manage-firmware">Clear</button></th>
+                  </tr></thead>
+                  <tbody id="manage-firmware-body"></tbody>
+                </table>
+              </div>
+            </div>
+            <div id="manage-roles" class="manage-tab" hidden>
+              <p class="form-note">Pilot only: non-Super Admin roles are locked to the pilot site in the browser. Production access will be enforced by backend APIs using AD / Entra group membership and site-scoped group mappings.</p>
+              <div class="table-wrap">
+                <table class="mini-table">
+                  <thead><tr><th>Site / Scope</th><th>RAPTOR Role</th><th>AD / Entra Group</th><th>Group Object ID</th><th>Auth Source</th><th>Status</th></tr></thead>
+                  <tbody id="manage-roles-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-change-log">
+        <section class="panel">
+          <div class="panel-header page-panel-header">
+            <div class="panel-heading">
+              <h2 class="panel-title">Change log</h2>
+            </div>
+            <div class="panel-action-row"></div>
+          </div>
+          <div class="table-wrap">
+            <table id="change-log-table" class="change-log-table">
+              <thead>
+                <tr>
+                  <th>Site</th>
+                  <th>
+                    <div class="date-filter-cell">
+                      <div class="header-filter-stack date-filter-stack">
+                        <input class="header-filter-input" id="change-filter-datetime" placeholder="YYYY-MM-DD HH:MM or range">
+                        <button class="date-icon-button" id="change-range-toggle" type="button" aria-label="Open date range picker" title="Open date range picker">
+                          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><path d="M3 10h18"></path><rect x="3" y="4" width="18" height="18" rx="2"></rect></svg>
+                        </button>
+                      </div>
+                      <div class="date-range-panel" id="change-range-panel" hidden>
+                        <div class="two-col">
+                          <div class="field"><label for="change-range-start">From</label><input id="change-range-start" type="datetime-local"></div>
+                          <div class="field"><label for="change-range-end">To</label><input id="change-range-end" type="datetime-local"></div>
+                        </div>
+                        <div class="row-actions">
+                          <button class="btn primary" id="change-range-apply" type="button">Apply</button>
+                          <button class="btn" id="change-range-clear" type="button">Clear</button>
+                        </div>
+                      </div>
+                    </div>
+                  </th>
+                  <th><select class="header-filter-select" id="change-filter-page"><option value="">All pages</option><option>IPAM</option><option>Asset</option><option>Device</option><option>Manage</option></select></th>
+                  <th><input class="header-filter-input" id="change-filter-description" placeholder="Description"></th>
+                  <th><input class="header-filter-input" id="change-filter-user" placeholder="User"></th>
+                  <th class="filter-action-cell"><button class="btn table-filter-clear" id="clear-change-filters" type="button">Clear</button></th>
+                </tr>
+              </thead>
+              <tbody id="change-log-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <section class="help-menu" id="help-menu" aria-labelledby="help-menu-title" hidden>
+    <div class="help-menu-heading">
+      <div>
+        <p class="help-menu-kicker" id="help-menu-title">Interactive Walkthrough</p>
+        <p class="help-menu-note">Press ESC at any time to exit a walkthrough.</p>
+      </div>
+      <button class="icon-btn help-menu-close" id="help-menu-close" type="button" title="Close help">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+    <div class="help-menu-list" id="help-menu-list"></div>
+  </section>
+
+  <div class="help-tour-layer" id="help-tour-layer" hidden>
+    <div class="help-tour-blocker" id="help-tour-blocker" aria-hidden="true"></div>
+    <button class="help-tour-highlight" id="help-tour-highlight" type="button" aria-label="Continue walkthrough"></button>
+    <section class="help-tour-bubble" id="help-tour-bubble" role="dialog" aria-live="polite" aria-labelledby="help-tour-title">
+      <div class="help-tour-progress" id="help-tour-progress"></div>
+      <h2 id="help-tour-title"></h2>
+      <p id="help-tour-text"></p>
+      <div class="help-tour-actions">
+        <span id="help-tour-step"></span>
+        <button class="btn" id="help-tour-exit" type="button">Exit</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Dialog</h2>
+        <div class="modal-feedback" id="modal-feedback" role="status" aria-live="polite" hidden></div>
+        <button class="icon-btn" id="close-modal" title="Close">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn" id="cancel-modal">Cancel</button>
+        <button class="btn primary" id="confirm-modal">SAVE</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

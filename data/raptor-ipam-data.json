@@ -1,0 +1,921 @@
+{
+  "schema": "raptor-ipam-prototype-v1",
+  "exportedAt": "2026-06-02T06:32:30.240Z",
+  "state": {
+    "sites": [
+      {
+        "id": "site-northstar-mine",
+        "name": "Northstar Mine",
+        "tla": "NSM",
+        "description": "Fictional designer review site."
+      },
+      {
+        "id": "site-meridian-mine",
+        "name": "Meridian Mine",
+        "tla": "MRD",
+        "description": "Fictional designer review site."
+      }
+    ],
+    "tenants": [
+      {
+        "id": "tenant-fms",
+        "displayName": "Fleet Management Systems",
+        "name": "FMS",
+        "description": "Mock fleet management tenant."
+      },
+      {
+        "id": "tenant-lte",
+        "displayName": "LTE Services",
+        "name": "LTE",
+        "description": "Mock LTE tenant for IMSI examples."
+      }
+    ],
+    "vrfs": [
+      {
+        "id": "vrf-nsm-fms-support",
+        "name": "nsm_fms_support",
+        "site": "Northstar Mine",
+        "description": "Mock FMS support routing domain."
+      },
+      {
+        "id": "vrf-nsm-lte-access",
+        "name": "nsm_lte_access",
+        "site": "Northstar Mine",
+        "description": "Mock LTE access routing domain."
+      },
+      {
+        "id": "vrf-mrd-fms-support",
+        "name": "mrd_fms_support",
+        "site": "Meridian Mine",
+        "description": "Mock FMS support routing domain."
+      },
+      {
+        "id": "vrf-mrd-lte-access",
+        "name": "mrd_lte_access",
+        "site": "Meridian Mine",
+        "description": "Mock LTE access routing domain."
+      }
+    ],
+    "networks": [
+      {
+        "id": "net-nsm-fms",
+        "site": "Northstar Mine",
+        "tenant": "FMS",
+        "vrf": "nsm_fms_support",
+        "network": "10.50.10.0",
+        "subnet": "/24",
+        "gateway": "10.50.10.1",
+        "broadcast": "10.50.10.255",
+        "vlan": "1010",
+        "vlanName": "NSM-FMS-Management",
+        "function": "Fleet management",
+        "util": 42,
+        "apn": ""
+      },
+      {
+        "id": "net-nsm-lte",
+        "site": "Northstar Mine",
+        "tenant": "LTE",
+        "vrf": "nsm_lte_access",
+        "network": "10.50.20.0",
+        "subnet": "/24",
+        "gateway": "10.50.20.1",
+        "broadcast": "10.50.20.255",
+        "vlan": "1020",
+        "vlanName": "NSM-LTE-Access",
+        "function": "LTE access",
+        "util": 58,
+        "apn": "nsm.lte.demo"
+      },
+      {
+        "id": "net-mrd-fms",
+        "site": "Meridian Mine",
+        "tenant": "FMS",
+        "vrf": "mrd_fms_support",
+        "network": "10.60.10.0",
+        "subnet": "/24",
+        "gateway": "10.60.10.1",
+        "broadcast": "10.60.10.255",
+        "vlan": "2010",
+        "vlanName": "MRD-FMS-Management",
+        "function": "Fleet management",
+        "util": 34,
+        "apn": ""
+      },
+      {
+        "id": "net-mrd-lte",
+        "site": "Meridian Mine",
+        "tenant": "LTE",
+        "vrf": "mrd_lte_access",
+        "network": "10.60.20.0",
+        "subnet": "/24",
+        "gateway": "10.60.20.1",
+        "broadcast": "10.60.20.255",
+        "vlan": "2020",
+        "vlanName": "MRD-LTE-Access",
+        "function": "LTE access",
+        "util": 49,
+        "apn": "mrd.lte.demo"
+      }
+    ],
+    "assets": [
+      {
+        "id": "asset-nsm-haul-001",
+        "name": "NSM-HAUL-001",
+        "site": "Northstar Mine",
+        "type": "Haul Truck",
+        "model": "Designer Demo",
+        "templateId": "asset-template-haul-truck-demo",
+        "tenancies": [
+          "FMS",
+          "LTE"
+        ],
+        "networkId": "net-nsm-fms",
+        "status": "Active"
+      },
+      {
+        "id": "asset-nsm-tower-002",
+        "name": "NSM-TOWER-002",
+        "site": "Northstar Mine",
+        "type": "Comms Tower",
+        "model": "Designer Demo",
+        "templateId": "asset-template-comms-tower-demo",
+        "tenancies": [
+          "FMS",
+          "LTE"
+        ],
+        "networkId": "net-nsm-lte",
+        "status": "Active"
+      },
+      {
+        "id": "asset-mrd-haul-001",
+        "name": "MRD-HAUL-001",
+        "site": "Meridian Mine",
+        "type": "Haul Truck",
+        "model": "Designer Demo",
+        "templateId": "asset-template-haul-truck-demo",
+        "tenancies": [
+          "FMS",
+          "LTE"
+        ],
+        "networkId": "net-mrd-fms",
+        "status": "Active"
+      },
+      {
+        "id": "asset-mrd-tower-002",
+        "name": "MRD-TOWER-002",
+        "site": "Meridian Mine",
+        "type": "Comms Tower",
+        "model": "Designer Demo",
+        "templateId": "asset-template-comms-tower-demo",
+        "tenancies": [
+          "FMS",
+          "LTE"
+        ],
+        "networkId": "net-mrd-lte",
+        "status": "Active"
+      }
+    ],
+    "assetTemplates": [
+      {
+        "id": "asset-template-haul-truck-demo",
+        "asset": "Haul Truck",
+        "model": "Designer Demo",
+        "acronym": "DT",
+        "siteDeployments": null,
+        "defaultDevices": [
+          {
+            "deviceTemplateId": "device-template-workgroup-bridge",
+            "vlan": ""
+          },
+          {
+            "deviceTemplateId": "device-template-layer-2-switch",
+            "vlan": ""
+          },
+          {
+            "deviceTemplateId": "device-template-avi-radio",
+            "vlan": ""
+          },
+          {
+            "deviceTemplateId": "device-template-telemetry",
+            "vlan": ""
+          }
+        ],
+        "flagTemplateMismatchViolation": true
+      },
+      {
+        "id": "asset-template-comms-tower-demo",
+        "asset": "Comms Tower",
+        "model": "Designer Demo",
+        "acronym": "TWR",
+        "siteDeployments": null,
+        "defaultDevices": [
+          {
+            "deviceTemplateId": "device-template-workgroup-bridge",
+            "vlan": ""
+          },
+          {
+            "deviceTemplateId": "device-template-layer-2-switch",
+            "vlan": ""
+          },
+          {
+            "deviceTemplateId": "device-template-avi-radio",
+            "vlan": ""
+          },
+          {
+            "deviceTemplateId": "device-template-telemetry",
+            "vlan": ""
+          }
+        ],
+        "flagTemplateMismatchViolation": true
+      }
+    ],
+    "devices": [
+      {
+        "id": "dev-nsm-haul-001-wgb",
+        "name": "NSM-HAUL-001-WGB-10",
+        "deviceTemplateId": "device-template-workgroup-bridge",
+        "equipment": "Workgroup Bridge",
+        "deviceModel": "",
+        "assetId": "asset-nsm-haul-001",
+        "site": "Northstar Mine",
+        "tenant": "FMS",
+        "function": "FMS",
+        "ip": "10.50.10.10",
+        "networkId": "net-nsm-fms",
+        "vlan": "1010",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-nsm-haul-001-swi",
+        "name": "NSM-HAUL-001-SWI-11",
+        "deviceTemplateId": "device-template-layer-2-switch",
+        "equipment": "Layer 2 Switch",
+        "deviceModel": "",
+        "assetId": "asset-nsm-haul-001",
+        "site": "Northstar Mine",
+        "tenant": "FMS",
+        "function": "FMS",
+        "ip": "10.50.10.11",
+        "networkId": "net-nsm-fms",
+        "vlan": "1010",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-nsm-haul-001-avi",
+        "name": "NSM-HAUL-001-AVI-30",
+        "deviceTemplateId": "device-template-avi-radio",
+        "equipment": "AVI Radio",
+        "deviceModel": "",
+        "assetId": "asset-nsm-haul-001",
+        "site": "Northstar Mine",
+        "tenant": "LTE",
+        "function": "LTE",
+        "ip": "10.50.20.30",
+        "networkId": "net-nsm-lte",
+        "vlan": "1020",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "505510500000101",
+        "interfaces": [
+          {
+            "name": "br-fm2300",
+            "networkId": "net-nsm-fms",
+            "ip": "10.50.10.30",
+            "tenant": "FMS"
+          },
+          {
+            "name": "mob1p1_1",
+            "networkId": "net-nsm-lte",
+            "ip": "10.50.20.30",
+            "tenant": "LTE"
+          }
+        ]
+      },
+      {
+        "id": "dev-nsm-haul-001-tel",
+        "name": "NSM-HAUL-001-TEL-31",
+        "deviceTemplateId": "device-template-telemetry",
+        "equipment": "Telemetry Unit",
+        "deviceModel": "",
+        "assetId": "asset-nsm-haul-001",
+        "site": "Northstar Mine",
+        "tenant": "LTE",
+        "function": "LTE",
+        "ip": "10.50.20.31",
+        "networkId": "net-nsm-lte",
+        "vlan": "1020",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-nsm-tower-002-wgb",
+        "name": "NSM-TOWER-002-WGB-20",
+        "deviceTemplateId": "device-template-workgroup-bridge",
+        "equipment": "Workgroup Bridge",
+        "deviceModel": "",
+        "assetId": "asset-nsm-tower-002",
+        "site": "Northstar Mine",
+        "tenant": "FMS",
+        "function": "FMS",
+        "ip": "10.50.10.20",
+        "networkId": "net-nsm-fms",
+        "vlan": "1010",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-nsm-tower-002-swi",
+        "name": "NSM-TOWER-002-SWI-21",
+        "deviceTemplateId": "device-template-layer-2-switch",
+        "equipment": "Layer 2 Switch",
+        "deviceModel": "",
+        "assetId": "asset-nsm-tower-002",
+        "site": "Northstar Mine",
+        "tenant": "FMS",
+        "function": "FMS",
+        "ip": "10.50.10.21",
+        "networkId": "net-nsm-fms",
+        "vlan": "1010",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-nsm-tower-002-avi",
+        "name": "NSM-TOWER-002-AVI-01",
+        "deviceTemplateId": "device-template-avi-radio",
+        "equipment": "AVI Radio",
+        "deviceModel": "",
+        "assetId": "asset-nsm-tower-002",
+        "site": "Northstar Mine",
+        "tenant": "LTE",
+        "function": "LTE",
+        "ip": "10.50.20.1",
+        "networkId": "net-nsm-lte",
+        "vlan": "1020",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "505510500000102",
+        "interfaces": [
+          {
+            "name": "br-fm2300",
+            "networkId": "net-nsm-fms",
+            "ip": "10.50.10.40",
+            "tenant": "FMS"
+          },
+          {
+            "name": "mob1p1_1",
+            "networkId": "net-nsm-lte",
+            "ip": "10.50.20.1",
+            "tenant": "LTE"
+          }
+        ]
+      },
+      {
+        "id": "dev-nsm-tower-002-tel",
+        "name": "NSM-TOWER-002-TEL-41",
+        "deviceTemplateId": "device-template-telemetry",
+        "equipment": "Telemetry Unit",
+        "deviceModel": "",
+        "assetId": "asset-nsm-tower-002",
+        "site": "Northstar Mine",
+        "tenant": "LTE",
+        "function": "LTE",
+        "ip": "10.50.20.41",
+        "networkId": "net-nsm-lte",
+        "vlan": "1020",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-mrd-haul-001-wgb",
+        "name": "MRD-HAUL-001-WGB-99",
+        "deviceTemplateId": "device-template-workgroup-bridge",
+        "equipment": "Workgroup Bridge",
+        "deviceModel": "",
+        "assetId": "asset-mrd-haul-001",
+        "site": "Meridian Mine",
+        "tenant": "FMS",
+        "function": "FMS",
+        "ip": "10.60.99.10",
+        "networkId": "net-mrd-fms",
+        "vlan": "2010",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-mrd-haul-001-swi",
+        "name": "MRD-HAUL-001-SWI-11",
+        "deviceTemplateId": "device-template-layer-2-switch",
+        "equipment": "Layer 2 Switch",
+        "deviceModel": "",
+        "assetId": "asset-mrd-haul-001",
+        "site": "Meridian Mine",
+        "tenant": "FMS",
+        "function": "FMS",
+        "ip": "10.60.10.11",
+        "networkId": "net-mrd-fms",
+        "vlan": "2010",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-mrd-haul-001-avi",
+        "name": "MRD-HAUL-001-AVI-30",
+        "deviceTemplateId": "device-template-avi-radio",
+        "equipment": "AVI Radio",
+        "deviceModel": "",
+        "assetId": "asset-mrd-haul-001",
+        "site": "Meridian Mine",
+        "tenant": "LTE",
+        "function": "LTE",
+        "ip": "10.60.20.30",
+        "networkId": "net-mrd-lte",
+        "vlan": "2020",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "505510500000201",
+        "interfaces": [
+          {
+            "name": "br-fm2300",
+            "networkId": "net-mrd-fms",
+            "ip": "10.60.10.30",
+            "tenant": "FMS"
+          },
+          {
+            "name": "mob1p1_1",
+            "networkId": "net-mrd-lte",
+            "ip": "10.60.20.30",
+            "tenant": "LTE"
+          }
+        ]
+      },
+      {
+        "id": "dev-mrd-haul-001-tel",
+        "name": "MRD-HAUL-001-TEL-31",
+        "deviceTemplateId": "device-template-telemetry",
+        "equipment": "Telemetry Unit",
+        "deviceModel": "",
+        "assetId": "asset-mrd-haul-001",
+        "site": "Meridian Mine",
+        "tenant": "LTE",
+        "function": "LTE",
+        "ip": "10.60.20.31",
+        "networkId": "net-mrd-lte",
+        "vlan": "2020",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-mrd-tower-002-wgb",
+        "name": "MRD-TOWER-002-WGB-20",
+        "deviceTemplateId": "device-template-workgroup-bridge",
+        "equipment": "Workgroup Bridge",
+        "deviceModel": "",
+        "assetId": "asset-mrd-tower-002",
+        "site": "Meridian Mine",
+        "tenant": "FMS",
+        "function": "FMS",
+        "ip": "10.60.10.20",
+        "networkId": "net-mrd-fms",
+        "vlan": "2010",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-mrd-tower-002-swi",
+        "name": "MRD-TOWER-002-SWI-21",
+        "deviceTemplateId": "device-template-layer-2-switch",
+        "equipment": "Layer 2 Switch",
+        "deviceModel": "",
+        "assetId": "asset-mrd-tower-002",
+        "site": "Meridian Mine",
+        "tenant": "FMS",
+        "function": "FMS",
+        "ip": "10.60.10.21",
+        "networkId": "net-mrd-fms",
+        "vlan": "2010",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      },
+      {
+        "id": "dev-mrd-tower-002-avi",
+        "name": "MRD-TOWER-002-AVI-40",
+        "deviceTemplateId": "device-template-avi-radio",
+        "equipment": "AVI Radio",
+        "deviceModel": "",
+        "assetId": "asset-mrd-tower-002",
+        "site": "Meridian Mine",
+        "tenant": "LTE",
+        "function": "LTE",
+        "ip": "10.60.20.40",
+        "networkId": "net-mrd-lte",
+        "vlan": "2020",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "505510500000202",
+        "interfaces": [
+          {
+            "name": "br-fm2300",
+            "networkId": "net-mrd-fms",
+            "ip": "10.60.10.40",
+            "tenant": "FMS"
+          },
+          {
+            "name": "mob1p1_1",
+            "networkId": "net-mrd-lte",
+            "ip": "10.60.20.40",
+            "tenant": "LTE"
+          }
+        ]
+      },
+      {
+        "id": "dev-mrd-tower-002-tel",
+        "name": "MRD-TOWER-002-TEL-41",
+        "deviceTemplateId": "device-template-telemetry",
+        "equipment": "Telemetry Unit",
+        "deviceModel": "",
+        "assetId": "asset-mrd-tower-002",
+        "site": "Meridian Mine",
+        "tenant": "LTE",
+        "function": "LTE",
+        "ip": "10.60.20.41",
+        "networkId": "net-mrd-lte",
+        "vlan": "2020",
+        "orphan": false,
+        "firmware": "Target",
+        "imsi": "",
+        "interfaces": []
+      }
+    ],
+    "deviceTemplates": [
+      {
+        "id": "device-template-workgroup-bridge",
+        "name": "Workgroup Bridge",
+        "tla": "WGB",
+        "naming": "{{siteTla}}-{{asset}}-WGB-{{ipLastOctet}}",
+        "description": "Mock wireless bridge template.",
+        "requiresImsi": false,
+        "siteDeployments": null,
+        "interfaces": [
+          {
+            "name": "Management",
+            "vlan": "",
+            "description": "Management interface"
+          }
+        ]
+      },
+      {
+        "id": "device-template-layer-2-switch",
+        "name": "Layer 2 Switch",
+        "tla": "SWI",
+        "naming": "{{siteTla}}-{{asset}}-SWI-{{ipLastOctet}}",
+        "description": "Mock switching template.",
+        "requiresImsi": false,
+        "siteDeployments": null,
+        "interfaces": [
+          {
+            "name": "Management",
+            "vlan": "",
+            "description": "Switch management interface"
+          }
+        ]
+      },
+      {
+        "id": "device-template-avi-radio",
+        "name": "AVI Radio",
+        "tla": "AVI",
+        "naming": "{{siteTla}}-{{asset}}-AVI-{{ipLastOctet}}",
+        "description": "Mock LTE/WiFi radio template.",
+        "requiresImsi": true,
+        "siteDeployments": null,
+        "interfaces": [
+          {
+            "name": "br-fm2300",
+            "vlan": "",
+            "description": "Bridge interface"
+          },
+          {
+            "name": "mob1p1_1",
+            "vlan": "",
+            "description": "LTE interface"
+          }
+        ]
+      },
+      {
+        "id": "device-template-telemetry",
+        "name": "Telemetry Unit",
+        "tla": "TEL",
+        "naming": "{{siteTla}}-{{asset}}-TEL-{{ipLastOctet}}",
+        "description": "Mock telemetry endpoint.",
+        "requiresImsi": false,
+        "siteDeployments": null,
+        "interfaces": [
+          {
+            "name": "Telemetry",
+            "vlan": "",
+            "description": "Telemetry interface"
+          }
+        ]
+      }
+    ],
+    "firmwareTargets": [
+      {
+        "id": "firmware-workgroup-bridge",
+        "equipment": "Workgroup Bridge",
+        "version": "1.0-demo",
+        "sites": "All Sites"
+      },
+      {
+        "id": "firmware-layer-2-switch",
+        "equipment": "Layer 2 Switch",
+        "version": "2.0-demo",
+        "sites": "All Sites"
+      },
+      {
+        "id": "firmware-avi-radio",
+        "equipment": "AVI Radio",
+        "version": "3.0-demo",
+        "sites": "LTE sites"
+      },
+      {
+        "id": "firmware-telemetry",
+        "equipment": "Telemetry Unit",
+        "version": "1.5-demo",
+        "sites": "All Sites"
+      }
+    ],
+    "reservations": [],
+    "changeLog": [
+      {
+        "id": "change-demo-seed",
+        "at": "2026-06-02T06:32:30.240Z",
+        "area": "Manage",
+        "change": "Loaded sanitized designer review dataset",
+        "user": "Designer Demo",
+        "site": "All Sites"
+      }
+    ],
+    "rbac": {
+      "pilotSiteRolesSeeded": true,
+      "pilotSiteRolesVersion": 2,
+      "scopePolicy": {
+        "superAdminRoleId": "technologySuperAdmin",
+        "siteScopedRoleIds": [
+          "readOnly",
+          "technologyTechnician",
+          "technologySpecialist"
+        ],
+        "lockedSiteFallback": "Northstar Mine",
+        "showGlobalSiteFilterForRoles": [
+          "technologySuperAdmin"
+        ]
+      },
+      "mockUserContexts": [
+        {
+          "id": "mock-readonly-nsm",
+          "displayName": "readOnly demo user - Northstar Mine",
+          "roleId": "readOnly",
+          "sites": [
+            "Northstar Mine"
+          ],
+          "defaultSite": "Northstar Mine",
+          "groups": [
+            "RAPTOR-NSM-READONLY"
+          ]
+        },
+        {
+          "id": "mock-technician-nsm",
+          "displayName": "Technology Technician demo user - Northstar Mine",
+          "roleId": "technologyTechnician",
+          "sites": [
+            "Northstar Mine"
+          ],
+          "defaultSite": "Northstar Mine",
+          "groups": [
+            "RAPTOR-NSM-TECHNICIAN"
+          ]
+        },
+        {
+          "id": "mock-specialist-nsm",
+          "displayName": "Technology Specialist demo user - Northstar Mine",
+          "roleId": "technologySpecialist",
+          "sites": [
+            "Northstar Mine"
+          ],
+          "defaultSite": "Northstar Mine",
+          "groups": [
+            "RAPTOR-NSM-SPECIALIST"
+          ]
+        },
+        {
+          "id": "mock-readonly-mrd",
+          "displayName": "readOnly demo user - Meridian Mine",
+          "roleId": "readOnly",
+          "sites": [
+            "Meridian Mine"
+          ],
+          "defaultSite": "Meridian Mine",
+          "groups": [
+            "RAPTOR-MRD-READONLY"
+          ]
+        },
+        {
+          "id": "mock-technician-mrd",
+          "displayName": "Technology Technician demo user - Meridian Mine",
+          "roleId": "technologyTechnician",
+          "sites": [
+            "Meridian Mine"
+          ],
+          "defaultSite": "Meridian Mine",
+          "groups": [
+            "RAPTOR-MRD-TECHNICIAN"
+          ]
+        },
+        {
+          "id": "mock-specialist-mrd",
+          "displayName": "Technology Specialist demo user - Meridian Mine",
+          "roleId": "technologySpecialist",
+          "sites": [
+            "Meridian Mine"
+          ],
+          "defaultSite": "Meridian Mine",
+          "groups": [
+            "RAPTOR-MRD-SPECIALIST"
+          ]
+        },
+        {
+          "id": "mock-super-admin",
+          "displayName": "Technology Super Admin demo user",
+          "roleId": "technologySuperAdmin",
+          "sites": [
+            "*"
+          ],
+          "defaultSite": "",
+          "groups": [
+            "RAPTOR-ALL-SUPER-ADMIN"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "id": "rbac-nsm-readonly",
+          "scope": "Northstar Mine",
+          "scopeLabel": "Northstar Mine",
+          "sites": [
+            "Northstar Mine"
+          ],
+          "defaultSite": "Northstar Mine",
+          "roleId": "readOnly",
+          "groupName": "RAPTOR-NSM-READONLY",
+          "groupObjectId": "DESIGNER-DEMO",
+          "authSource": "Mock review data",
+          "status": "Demo"
+        },
+        {
+          "id": "rbac-nsm-technician",
+          "scope": "Northstar Mine",
+          "scopeLabel": "Northstar Mine",
+          "sites": [
+            "Northstar Mine"
+          ],
+          "defaultSite": "Northstar Mine",
+          "roleId": "technologyTechnician",
+          "groupName": "RAPTOR-NSM-TECHNICIAN",
+          "groupObjectId": "DESIGNER-DEMO",
+          "authSource": "Mock review data",
+          "status": "Demo"
+        },
+        {
+          "id": "rbac-nsm-specialist",
+          "scope": "Northstar Mine",
+          "scopeLabel": "Northstar Mine",
+          "sites": [
+            "Northstar Mine"
+          ],
+          "defaultSite": "Northstar Mine",
+          "roleId": "technologySpecialist",
+          "groupName": "RAPTOR-NSM-SPECIALIST",
+          "groupObjectId": "DESIGNER-DEMO",
+          "authSource": "Mock review data",
+          "status": "Demo"
+        },
+        {
+          "id": "rbac-mrd-readonly",
+          "scope": "Meridian Mine",
+          "scopeLabel": "Meridian Mine",
+          "sites": [
+            "Meridian Mine"
+          ],
+          "defaultSite": "Meridian Mine",
+          "roleId": "readOnly",
+          "groupName": "RAPTOR-MRD-READONLY",
+          "groupObjectId": "DESIGNER-DEMO",
+          "authSource": "Mock review data",
+          "status": "Demo"
+        },
+        {
+          "id": "rbac-mrd-technician",
+          "scope": "Meridian Mine",
+          "scopeLabel": "Meridian Mine",
+          "sites": [
+            "Meridian Mine"
+          ],
+          "defaultSite": "Meridian Mine",
+          "roleId": "technologyTechnician",
+          "groupName": "RAPTOR-MRD-TECHNICIAN",
+          "groupObjectId": "DESIGNER-DEMO",
+          "authSource": "Mock review data",
+          "status": "Demo"
+        },
+        {
+          "id": "rbac-mrd-specialist",
+          "scope": "Meridian Mine",
+          "scopeLabel": "Meridian Mine",
+          "sites": [
+            "Meridian Mine"
+          ],
+          "defaultSite": "Meridian Mine",
+          "roleId": "technologySpecialist",
+          "groupName": "RAPTOR-MRD-SPECIALIST",
+          "groupObjectId": "DESIGNER-DEMO",
+          "authSource": "Mock review data",
+          "status": "Demo"
+        },
+        {
+          "id": "rbac-all-super-admin",
+          "scope": "All Sites",
+          "scopeLabel": "All Sites",
+          "sites": [
+            "*"
+          ],
+          "defaultSite": "",
+          "roleId": "technologySuperAdmin",
+          "groupName": "RAPTOR-ALL-SUPER-ADMIN",
+          "groupObjectId": "DESIGNER-DEMO",
+          "authSource": "Mock review data",
+          "status": "Demo"
+        }
+      ],
+      "permissionMatrix": {}
+    },
+    "repositorySummary": {
+      "totals": {
+        "networks": 4,
+        "assets": 4,
+        "devices": 16,
+        "vrfs": 4,
+        "changeLog": 1,
+        "highUtilisationNetworks": 0,
+        "changes24h": 1,
+        "changes7d": 1
+      },
+      "bySite": {
+        "Northstar Mine": {
+          "networks": 2,
+          "assets": 2,
+          "devices": 8,
+          "vrfs": 2,
+          "changeLog": 1,
+          "highUtilisationNetworks": 0,
+          "changes24h": 1,
+          "changes7d": 1
+        },
+        "Meridian Mine": {
+          "networks": 2,
+          "assets": 2,
+          "devices": 8,
+          "vrfs": 2,
+          "changeLog": 1,
+          "highUtilisationNetworks": 0,
+          "changes24h": 1,
+          "changes7d": 1
+        }
+      }
+    }
+  }
+}

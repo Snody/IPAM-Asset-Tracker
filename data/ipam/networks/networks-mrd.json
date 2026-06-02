@@ -1,0 +1,32 @@
+[
+  {
+    "id": "net-mrd-fms",
+    "site": "Meridian Mine",
+    "tenant": "FMS",
+    "vrf": "mrd_fms_support",
+    "network": "10.60.10.0",
+    "subnet": "/24",
+    "gateway": "10.60.10.1",
+    "broadcast": "10.60.10.255",
+    "vlan": "2010",
+    "vlanName": "MRD-FMS-Management",
+    "function": "Fleet management",
+    "util": 34,
+    "apn": ""
+  },
+  {
+    "id": "net-mrd-lte",
+    "site": "Meridian Mine",
+    "tenant": "LTE",
+    "vrf": "mrd_lte_access",
+    "network": "10.60.20.0",
+    "subnet": "/24",
+    "gateway": "10.60.20.1",
+    "broadcast": "10.60.20.255",
+    "vlan": "2020",
+    "vlanName": "MRD-LTE-Access",
+    "function": "LTE access",
+    "util": 49,
+    "apn": "mrd.lte.demo"
+  }
+]

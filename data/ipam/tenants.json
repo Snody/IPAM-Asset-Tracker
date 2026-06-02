@@ -1,0 +1,14 @@
+[
+  {
+    "id": "tenant-fms",
+    "displayName": "Fleet Management Systems",
+    "name": "FMS",
+    "description": "Mock fleet management tenant."
+  },
+  {
+    "id": "tenant-lte",
+    "displayName": "LTE Services",
+    "name": "LTE",
+    "description": "Mock LTE tenant for IMSI examples."
+  }
+]

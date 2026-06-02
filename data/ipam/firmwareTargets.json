@@ -1,0 +1,26 @@
+[
+  {
+    "id": "firmware-workgroup-bridge",
+    "equipment": "Workgroup Bridge",
+    "version": "1.0-demo",
+    "sites": "All Sites"
+  },
+  {
+    "id": "firmware-layer-2-switch",
+    "equipment": "Layer 2 Switch",
+    "version": "2.0-demo",
+    "sites": "All Sites"
+  },
+  {
+    "id": "firmware-avi-radio",
+    "equipment": "AVI Radio",
+    "version": "3.0-demo",
+    "sites": "LTE sites"
+  },
+  {
+    "id": "firmware-telemetry",
+    "equipment": "Telemetry Unit",
+    "version": "1.5-demo",
+    "sites": "All Sites"
+  }
+]

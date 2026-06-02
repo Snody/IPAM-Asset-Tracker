@@ -1,0 +1,203 @@
+{
+  "pilotSiteRolesSeeded": true,
+  "pilotSiteRolesVersion": 2,
+  "scopePolicy": {
+    "superAdminRoleId": "technologySuperAdmin",
+    "siteScopedRoleIds": [
+      "readOnly",
+      "technologyTechnician",
+      "technologySpecialist"
+    ],
+    "lockedSiteFallback": "Northstar Mine",
+    "showGlobalSiteFilterForRoles": [
+      "technologySuperAdmin"
+    ]
+  },
+  "mockUserContexts": [
+    {
+      "id": "mock-readonly-nsm",
+      "displayName": "readOnly demo user - Northstar Mine",
+      "roleId": "readOnly",
+      "sites": [
+        "Northstar Mine"
+      ],
+      "defaultSite": "Northstar Mine",
+      "groups": [
+        "RAPTOR-NSM-READONLY"
+      ]
+    },
+    {
+      "id": "mock-technician-nsm",
+      "displayName": "Technology Technician demo user - Northstar Mine",
+      "roleId": "technologyTechnician",
+      "sites": [
+        "Northstar Mine"
+      ],
+      "defaultSite": "Northstar Mine",
+      "groups": [
+        "RAPTOR-NSM-TECHNICIAN"
+      ]
+    },
+    {
+      "id": "mock-specialist-nsm",
+      "displayName": "Technology Specialist demo user - Northstar Mine",
+      "roleId": "technologySpecialist",
+      "sites": [
+        "Northstar Mine"
+      ],
+      "defaultSite": "Northstar Mine",
+      "groups": [
+        "RAPTOR-NSM-SPECIALIST"
+      ]
+    },
+    {
+      "id": "mock-readonly-mrd",
+      "displayName": "readOnly demo user - Meridian Mine",
+      "roleId": "readOnly",
+      "sites": [
+        "Meridian Mine"
+      ],
+      "defaultSite": "Meridian Mine",
+      "groups": [
+        "RAPTOR-MRD-READONLY"
+      ]
+    },
+    {
+      "id": "mock-technician-mrd",
+      "displayName": "Technology Technician demo user - Meridian Mine",
+      "roleId": "technologyTechnician",
+      "sites": [
+        "Meridian Mine"
+      ],
+      "defaultSite": "Meridian Mine",
+      "groups": [
+        "RAPTOR-MRD-TECHNICIAN"
+      ]
+    },
+    {
+      "id": "mock-specialist-mrd",
+      "displayName": "Technology Specialist demo user - Meridian Mine",
+      "roleId": "technologySpecialist",
+      "sites": [
+        "Meridian Mine"
+      ],
+      "defaultSite": "Meridian Mine",
+      "groups": [
+        "RAPTOR-MRD-SPECIALIST"
+      ]
+    },
+    {
+      "id": "mock-super-admin",
+      "displayName": "Technology Super Admin demo user",
+      "roleId": "technologySuperAdmin",
+      "sites": [
+        "*"
+      ],
+      "defaultSite": "",
+      "groups": [
+        "RAPTOR-ALL-SUPER-ADMIN"
+      ]
+    }
+  ],
+  "mappings": [
+    {
+      "id": "rbac-nsm-readonly",
+      "scope": "Northstar Mine",
+      "scopeLabel": "Northstar Mine",
+      "sites": [
+        "Northstar Mine"
+      ],
+      "defaultSite": "Northstar Mine",
+      "roleId": "readOnly",
+      "groupName": "RAPTOR-NSM-READONLY",
+      "groupObjectId": "DESIGNER-DEMO",
+      "authSource": "Mock review data",
+      "status": "Demo"
+    },
+    {
+      "id": "rbac-nsm-technician",
+      "scope": "Northstar Mine",
+      "scopeLabel": "Northstar Mine",
+      "sites": [
+        "Northstar Mine"
+      ],
+      "defaultSite": "Northstar Mine",
+      "roleId": "technologyTechnician",
+      "groupName": "RAPTOR-NSM-TECHNICIAN",
+      "groupObjectId": "DESIGNER-DEMO",
+      "authSource": "Mock review data",
+      "status": "Demo"
+    },
+    {
+      "id": "rbac-nsm-specialist",
+      "scope": "Northstar Mine",
+      "scopeLabel": "Northstar Mine",
+      "sites": [
+        "Northstar Mine"
+      ],
+      "defaultSite": "Northstar Mine",
+      "roleId": "technologySpecialist",
+      "groupName": "RAPTOR-NSM-SPECIALIST",
+      "groupObjectId": "DESIGNER-DEMO",
+      "authSource": "Mock review data",
+      "status": "Demo"
+    },
+    {
+      "id": "rbac-mrd-readonly",
+      "scope": "Meridian Mine",
+      "scopeLabel": "Meridian Mine",
+      "sites": [
+        "Meridian Mine"
+      ],
+      "defaultSite": "Meridian Mine",
+      "roleId": "readOnly",
+      "groupName": "RAPTOR-MRD-READONLY",
+      "groupObjectId": "DESIGNER-DEMO",
+      "authSource": "Mock review data",
+      "status": "Demo"
+    },
+    {
+      "id": "rbac-mrd-technician",
+      "scope": "Meridian Mine",
+      "scopeLabel": "Meridian Mine",
+      "sites": [
+        "Meridian Mine"
+      ],
+      "defaultSite": "Meridian Mine",
+      "roleId": "technologyTechnician",
+      "groupName": "RAPTOR-MRD-TECHNICIAN",
+      "groupObjectId": "DESIGNER-DEMO",
+      "authSource": "Mock review data",
+      "status": "Demo"
+    },
+    {
+      "id": "rbac-mrd-specialist",
+      "scope": "Meridian Mine",
+      "scopeLabel": "Meridian Mine",
+      "sites": [
+        "Meridian Mine"
+      ],
+      "defaultSite": "Meridian Mine",
+      "roleId": "technologySpecialist",
+      "groupName": "RAPTOR-MRD-SPECIALIST",
+      "groupObjectId": "DESIGNER-DEMO",
+      "authSource": "Mock review data",
+      "status": "Demo"
+    },
+    {
+      "id": "rbac-all-super-admin",
+      "scope": "All Sites",
+      "scopeLabel": "All Sites",
+      "sites": [
+        "*"
+      ],
+      "defaultSite": "",
+      "roleId": "technologySuperAdmin",
+      "groupName": "RAPTOR-ALL-SUPER-ADMIN",
+      "groupObjectId": "DESIGNER-DEMO",
+      "authSource": "Mock review data",
+      "status": "Demo"
+    }
+  ],
+  "permissionMatrix": {}
+}

@@ -1,0 +1,25 @@
+RAPTOR Designer Review Preview
+
+This standalone bundle contains sanitized fictional data only:
+- 2 mock sites: Northstar Mine and Meridian Mine
+- 4 mock networks across 4 mock VRFs
+- 4 mock assets with 4 devices each
+- 2 intentional asset violations and 2 intentional device violations
+
+No npm install is required.
+
+To preview on Windows, extract the zip, open PowerShell in this folder, then run:
+
+  node .\serve-raptor-preview.mjs
+
+Open:
+
+  http://127.0.0.1:4174/
+
+If port 4174 is already busy, run:
+
+  $env:PORT=4180; node .\serve-raptor-preview.mjs
+
+Then open http://127.0.0.1:4180/
+
+Use a private/incognito browser window if you have previewed RAPTOR before on the same port.

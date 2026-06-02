@@ -1,0 +1,32 @@
+[
+  {
+    "id": "net-nsm-fms",
+    "site": "Northstar Mine",
+    "tenant": "FMS",
+    "vrf": "nsm_fms_support",
+    "network": "10.50.10.0",
+    "subnet": "/24",
+    "gateway": "10.50.10.1",
+    "broadcast": "10.50.10.255",
+    "vlan": "1010",
+    "vlanName": "NSM-FMS-Management",
+    "function": "Fleet management",
+    "util": 42,
+    "apn": ""
+  },
+  {
+    "id": "net-nsm-lte",
+    "site": "Northstar Mine",
+    "tenant": "LTE",
+    "vrf": "nsm_lte_access",
+    "network": "10.50.20.0",
+    "subnet": "/24",
+    "gateway": "10.50.20.1",
+    "broadcast": "10.50.20.255",
+    "vlan": "1020",
+    "vlanName": "NSM-LTE-Access",
+    "function": "LTE access",
+    "util": 58,
+    "apn": "nsm.lte.demo"
+  }
+]

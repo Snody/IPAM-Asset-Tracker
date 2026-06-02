@@ -1,0 +1,30 @@
+[
+  {
+    "id": "asset-nsm-haul-001",
+    "name": "NSM-HAUL-001",
+    "site": "Northstar Mine",
+    "type": "Haul Truck",
+    "model": "Designer Demo",
+    "templateId": "asset-template-haul-truck-demo",
+    "tenancies": [
+      "FMS",
+      "LTE"
+    ],
+    "networkId": "net-nsm-fms",
+    "status": "Active"
+  },
+  {
+    "id": "asset-nsm-tower-002",
+    "name": "NSM-TOWER-002",
+    "site": "Northstar Mine",
+    "type": "Comms Tower",
+    "model": "Designer Demo",
+    "templateId": "asset-template-comms-tower-demo",
+    "tenancies": [
+      "FMS",
+      "LTE"
+    ],
+    "networkId": "net-nsm-lte",
+    "status": "Active"
+  }
+]

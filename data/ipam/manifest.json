@@ -1,0 +1,63 @@
+{
+  "schema": "raptor-ipam-prototype-v1",
+  "exportedAt": "2026-06-02T06:32:30.240Z",
+  "files": {
+    "sites": "sites.json",
+    "tenants": "tenants.json",
+    "vrfs": "vrfs.json",
+    "networks": "networks.json",
+    "assets": "assets.json",
+    "assetTemplates": "assetTemplates.json",
+    "deviceTemplates": "deviceTemplates.json",
+    "firmwareTargets": "firmwareTargets.json",
+    "reservations": "reservations.json",
+    "changeLog": "changeLog.json",
+    "rbac": "rbac.json"
+  },
+  "assetFilesBySite": {
+    "Northstar Mine": "assets/assets-nsm.json",
+    "Meridian Mine": "assets/assets-mrd.json"
+  },
+  "deviceFilesBySite": {
+    "Northstar Mine": "devices/devices-nsm.json",
+    "Meridian Mine": "devices/devices-mrd.json"
+  },
+  "networkFilesBySite": {
+    "Northstar Mine": "networks/networks-nsm.json",
+    "Meridian Mine": "networks/networks-mrd.json"
+  },
+  "summary": {
+    "totals": {
+      "networks": 4,
+      "assets": 4,
+      "devices": 16,
+      "vrfs": 4,
+      "changeLog": 1,
+      "highUtilisationNetworks": 0,
+      "changes24h": 1,
+      "changes7d": 1
+    },
+    "bySite": {
+      "Northstar Mine": {
+        "networks": 2,
+        "assets": 2,
+        "devices": 8,
+        "vrfs": 2,
+        "changeLog": 1,
+        "highUtilisationNetworks": 0,
+        "changes24h": 1,
+        "changes7d": 1
+      },
+      "Meridian Mine": {
+        "networks": 2,
+        "assets": 2,
+        "devices": 8,
+        "vrfs": 2,
+        "changeLog": 1,
+        "highUtilisationNetworks": 0,
+        "changes24h": 1,
+        "changes7d": 1
+      }
+    }
+  }
+}

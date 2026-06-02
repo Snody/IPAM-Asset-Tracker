@@ -1,0 +1,54 @@
+[
+  {
+    "id": "asset-template-haul-truck-demo",
+    "asset": "Haul Truck",
+    "model": "Designer Demo",
+    "acronym": "DT",
+    "siteDeployments": null,
+    "defaultDevices": [
+      {
+        "deviceTemplateId": "device-template-workgroup-bridge",
+        "vlan": ""
+      },
+      {
+        "deviceTemplateId": "device-template-layer-2-switch",
+        "vlan": ""
+      },
+      {
+        "deviceTemplateId": "device-template-avi-radio",
+        "vlan": ""
+      },
+      {
+        "deviceTemplateId": "device-template-telemetry",
+        "vlan": ""
+      }
+    ],
+    "flagTemplateMismatchViolation": true
+  },
+  {
+    "id": "asset-template-comms-tower-demo",
+    "asset": "Comms Tower",
+    "model": "Designer Demo",
+    "acronym": "TWR",
+    "siteDeployments": null,
+    "defaultDevices": [
+      {
+        "deviceTemplateId": "device-template-workgroup-bridge",
+        "vlan": ""
+      },
+      {
+        "deviceTemplateId": "device-template-layer-2-switch",
+        "vlan": ""
+      },
+      {
+        "deviceTemplateId": "device-template-avi-radio",
+        "vlan": ""
+      },
+      {
+        "deviceTemplateId": "device-template-telemetry",
+        "vlan": ""
+      }
+    ],
+    "flagTemplateMismatchViolation": true
+  }
+]
